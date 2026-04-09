@@ -1,34 +1,33 @@
-// Ссылка на тестовый API
-const url = 'https://jsonplaceholder.typicode.com/todos/1';
+// Задание 2
+const langs = ['js', 'css', 'jq', 'python', 'c++', 'React'];
+console.log("Задание 2 (первый):", langs[0]);
+console.log("Задание 2 (последний):", langs[langs.length - 1]);
 
-// Создаем функцию для запроса
-const getData = () => {
-  return new Promise((resolve, reject) => {
-    fetch(url)
-      .then((response) => {
-        // Проверяем, успешен ли ответ (статус 200-299)
-        if (response.ok) {
-          return response.json(); // Если да, парсим JSON
-        } else {
-          reject(`Ошибка сервера: ${response.status}`); // Если нет, идем в rejected
-        }
-      })
-      .then((data) => {
-        resolve(data); // Передаем данные в состояние fulfilled
-      })
-      .catch((error) => {
-        reject(`Сетевая ошибка или неверный URL: ${error.message}`); // Ошибка сети
-      });
-  });
-};
+// Задание 3
+const fruits = ["Apple", "Orange", "Banana", "Pineapple", "Cherry"];
+fruits.sort((a, b) => b.length - a.length);
+console.log("Задание 3 (самое длинное):", fruits[0]);
+console.log("Задание 3 (массив):", fruits);
 
-// Запускаем и обрабатываем результаты
-getData()
-  .then((result) => {
-    console.log("Статус: Fulfilled (Успех!)");
-    console.log("Данные:", result);
-  })
-  .catch((error) => {
-    console.log("Статус: Rejected (Ошибка!)");
-    console.log("Причина:", error);
-  });
+// Задание 4
+const nums = [1, 2, 3, 4, 5];
+const newNums = nums.slice(1, 4); // используем slice, чтобы не испортить массив, или splice
+console.log("Задание 4:", newNums);
+
+// Задание 5
+const words = ["один", "два", "три", "четыре"];
+words.push(words.shift());
+console.log("Задание 5:", words);
+
+// Задание 6
+const arrNum = [0, -11, 121, 3, 18];
+console.log("Задание 6 (макс):", Math.max(...arrNum));
+
+// EXTRA
+const extra = ['a', 'b', 'c'];
+const first = extra[0];
+const len = extra.length;
+for (let i = 0; i < len; i++) {
+  extra.push(first);
+}
+console.log("EXTRA:", extra);
